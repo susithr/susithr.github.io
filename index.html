@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Susithra Rajasekar — Data & AI Engineer</title>
+<meta name="description" content="Portfolio of Susithra Rajasekar — Data & AI Engineer building RAG pipelines, ELT systems, and analytics platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F8FA;
+    --ink:#10222E;
+    --ink-soft:#41545F;
+    --cobalt:#1E56D6;
+    --cobalt-dim:#DCE6FB;
+    --signal:#0E8A6D;
+    --line:#D4DEE5;
+    --card:#FFFFFF;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+    --display:'Sora',sans-serif;
+    --body:'Inter',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--cobalt);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(245,248,250,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:var(--mono);font-weight:600;font-size:14px;color:var(--ink);letter-spacing:.02em}
+  .logo .dot{color:var(--cobalt)}
+  .nav-links{display:flex;gap:26px;font-size:14px;font-weight:500}
+  .nav-links a{color:var(--ink-soft)}
+  .nav-links a:hover{color:var(--cobalt);text-decoration:none}
+  @media(max-width:640px){.nav-links{gap:16px;font-size:13px}}
+
+  /* ---------- hero ---------- */
+  header{padding:84px 0 64px;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:13px;color:var(--signal);letter-spacing:.06em;margin-bottom:18px}
+  .kicker::before{content:"● ";font-size:10px;vertical-align:2px}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,6vw,62px);line-height:1.05;letter-spacing:-.02em}
+  h1 .accent{color:var(--cobalt)}
+  .lede{max-width:640px;margin-top:22px;font-size:18px;color:var(--ink-soft)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;font-family:var(--mono);font-size:13px}
+  .chip{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px;color:var(--ink-soft)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:600;font-size:15px;transition:transform .12s ease}
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn-primary{background:var(--cobalt);color:#fff}
+  .btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
+
+  /* ---------- pipeline (signature) ---------- */
+  .pipeline{padding:56px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .pipeline-label{font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px}
+  .dag{display:flex;align-items:stretch;min-width:760px;gap:0}
+  .node{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;position:relative;transition:border-color .15s, box-shadow .15s}
+  .node:hover{border-color:var(--cobalt);box-shadow:0 4px 18px rgba(30,86,214,.10)}
+  .node .status{position:absolute;top:14px;right:14px;width:9px;height:9px;border-radius:50%;background:var(--signal)}
+  .node.running .status{background:var(--cobalt);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(30,86,214,.45)}50%{box-shadow:0 0 0 6px rgba(30,86,214,0)}}
+  .node .n-when{font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
+  .node .n-role{font-family:var(--display);font-weight:700;font-size:15px;margin:5px 0 2px}
+  .node .n-org{font-size:13px;color:var(--ink-soft)}
+  .edge{width:44px;flex:none;display:flex;align-items:center}
+  .edge svg{width:100%;height:14px;display:block}
+  .edge line{stroke:var(--line);stroke-width:2}
+  .edge polygon{fill:var(--line)}
+
+  /* ---------- sections ---------- */
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:38px}
+  h2{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.4vw,32px);letter-spacing:-.01em}
+  .sec-tag{font-family:var(--mono);font-size:12px;color:var(--cobalt)}
+
+  /* experience */
+  .job{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:30px 0;border-top:1px solid var(--line)}
+  .job:first-of-type{border-top:none;padding-top:0}
+  .job-when{font-family:var(--mono);font-size:13px;color:var(--ink-soft);padding-top:4px}
+  .job h3{font-family:var(--display);font-size:19px;font-weight:700}
+  .job .org{color:var(--cobalt);font-weight:600;font-size:14px;margin:2px 0 12px}
+  .job ul{list-style:none}
+  .job li{position:relative;padding-left:20px;margin-bottom:10px;color:var(--ink-soft);font-size:15px}
+  .job li::before{content:"▸";position:absolute;left:0;color:var(--cobalt);font-size:12px;top:3px}
+  .job li strong{color:var(--ink);font-weight:600}
+  @media(max-width:700px){.job{grid-template-columns:1fr;gap:8px}}
+
+  /* skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .skill-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+  .skill-card h3{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--signal);margin-bottom:14px;font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:13px;background:var(--paper);border:1px solid var(--line);padding:4px 11px;border-radius:6px;color:var(--ink-soft)}
+  .tag.hot{background:var(--cobalt-dim);border-color:transparent;color:var(--cobalt);font-weight:600}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;transition:border-color .15s, box-shadow .15s}
+  .proj:hover{border-color:var(--cobalt);box-shadow:0 6px 22px rgba(30,86,214,.10)}
+  .proj .p-path{font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-bottom:12px}
+  .proj h3{font-family:var(--display);font-size:17px;font-weight:700;margin-bottom:8px}
+  .proj p{font-size:14px;color:var(--ink-soft);flex:1}
+  .proj .p-stack{margin-top:16px;font-family:var(--mono);font-size:11.5px;color:var(--cobalt)}
+  .gh-note{margin-top:26px;font-size:14px;color:var(--ink-soft)}
+
+  /* metrics strip */
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-top:44px}
+  .metric{border-left:3px solid var(--cobalt);padding-left:16px}
+  .metric .m-num{font-family:var(--display);font-weight:800;font-size:34px;color:var(--ink);line-height:1.1}
+  .metric .m-lab{font-size:13px;color:var(--ink-soft);margin-top:4px}
+
+  /* education */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:700px){.edu-grid{grid-template-columns:1fr}}
+  .edu-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+  .edu-card h3{font-family:var(--display);font-size:17px;font-weight:700;margin-bottom:4px}
+  .edu-card .sub{color:var(--cobalt);font-weight:600;font-size:14px;margin-bottom:10px}
+  .edu-card p{font-size:14px;color:var(--ink-soft)}
+  .edu-card .cert-line{font-family:var(--mono);font-size:13px;color:var(--ink-soft);margin-top:8px}
+  .edu-card .cert-line::before{content:"✓ ";color:var(--signal)}
+
+  /* contact */
+  .contact{text-align:left;padding:80px 0}
+  .contact h2{font-size:clamp(28px,4vw,40px)}
+  .contact p{max-width:560px;margin-top:14px;color:var(--ink-soft);font-size:17px}
+  .contact-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+
+  footer{padding:28px 0 40px;font-family:var(--mono);font-size:12px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="logo">susithra<span class="dot">.</span>rajasekar</div>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">open_to_work = True &nbsp;·&nbsp; Chicago, IL</div>
+    <h1>I build data pipelines that<br>feed <span class="accent">AI systems</span> — and<br>the dashboards that prove it.</h1>
+    <p class="lede">Data &amp; AI Engineer with 4+ years across enterprise ELT, RAG pipelines, and analytics platforms — from Capgemini's workforce systems to LLM-powered reporting at the University of Illinois Chicago.</p>
+    <div class="hero-meta">
+      <span class="chip">Python · SQL · Spark</span>
+      <span class="chip">LangChain · RAG · Vector DBs</span>
+      <span class="chip">Azure · AWS · Snowflake</span>
+      <span class="chip">DBT · Airflow · Databricks</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="mailto:susithrarajasekar6@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="https://github.com/susithr" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/susithra-rajasekar" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<!-- signature: career as a DAG -->
+<div class="pipeline">
+  <div class="wrap">
+    <div class="pipeline-label">career_pipeline.dag — all tasks succeeded, one running</div>
+    <div class="dag">
+      <div class="node">
+        <span class="status" aria-hidden="true"></span>
+        <div class="n-when">2021 – 2023</div>
+        <div class="n-role">Data Engineer</div>
+        <div class="n-org">Capgemini</div>
+      </div>
+      <div class="edge" aria-hidden="true"><svg viewBox="0 0 44 14"><line x1="0" y1="7" x2="34" y2="7"/><polygon points="34,2 44,7 34,12"/></svg></div>
+      <div class="node">
+        <span class="status" aria-hidden="true"></span>
+        <div class="n-when">2023 – 2024</div>
+        <div class="n-role">Senior Data Engineer</div>
+        <div class="n-org">Capgemini</div>
+      </div>
+      <div class="edge" aria-hidden="true"><svg viewBox="0 0 44 14"><line x1="0" y1="7" x2="34" y2="7"/><polygon points="34,2 44,7 34,12"/></svg></div>
+      <div class="node">
+        <span class="status" aria-hidden="true"></span>
+        <div class="n-when">2024 – 2025</div>
+        <div class="n-role">Data Engineer</div>
+        <div class="n-org">UIC Student Center West</div>
+      </div>
+      <div class="edge" aria-hidden="true"><svg viewBox="0 0 44 14"><line x1="0" y1="7" x2="34" y2="7"/><polygon points="34,2 44,7 34,12"/></svg></div>
+      <div class="node running">
+        <span class="status" aria-hidden="true"></span>
+        <div class="n-when">2025 – present</div>
+        <div class="n-role">Data Engineer, GA</div>
+        <div class="n-org">University of Illinois Chicago</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">01 /</span><h2>Experience</h2></div>
+
+    <div class="job">
+      <div class="job-when">Aug 2025 – May 2026</div>
+      <div>
+        <h3>Data Engineer · Graduate Assistant</h3>
+        <div class="org">University of Illinois at Chicago</div>
+        <ul>
+          <li>Engineered AI-ready data pipelines across <strong>100+ departments</strong> with Python, LangChain, and Azure Synapse — powering LLM-driven budget dashboards that cut reporting latency by <strong>60%</strong> for senior leadership.</li>
+          <li>Built a <strong>RAG-based reporting assistant</strong> pairing Pinecone vector retrieval with GPT APIs, enabling natural-language querying of cross-departmental KPIs and eliminating manual report generation.</li>
+          <li>Automated KPI frameworks with DBT and Airflow in collaboration with faculty and department heads, cutting data refresh time by <strong>50%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-when">Dec 2024 – Aug 2025</div>
+      <div>
+        <h3>Data Engineer · Graduate Worker</h3>
+        <div class="org">UIC Student Center West</div>
+        <ul>
+          <li>Built automated ETL workflows in Python and SQL to centralize operational data across Health and Engineering departments, reducing manual collection effort by <strong>35%</strong>.</li>
+          <li>Designed and shipped real-time Tableau dashboards for department leads, speeding up data-driven decisions across both units.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-when">Jul 2023 – Jul 2024</div>
+      <div>
+        <h3>Senior Data Engineer</h3>
+        <div class="org">Capgemini</div>
+        <ul>
+          <li>Architected end-to-end ELT pipelines and workforce analytics dashboards across <strong>15+ business units</strong> using Spark, DBT, and Snowflake — enabling enterprise-scale capacity planning and headcount forecasting.</li>
+          <li>Cut operational costs by <strong>25%</strong> with probabilistic simulation models in Python for headcount forecasting and vendor allocation.</li>
+          <li>Eliminated manual reporting with automated KPI frameworks on Databricks tracking labor utilization and capacity gaps org-wide.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-when">Dec 2021 – Jul 2023</div>
+      <div>
+        <h3>Data Engineer</h3>
+        <div class="org">Capgemini</div>
+        <ul>
+          <li>Reduced manual processing time by <strong>40%</strong> with scalable ELT pipelines in Python, SQL, and DBT on Azure Data Factory.</li>
+          <li>Surfaced statistically significant attrition and productivity trends across <strong>10,000+ employee records</strong>, directly shaping retention strategy.</li>
+          <li>Accelerated model deployment cycles by <strong>50%</strong> via CI/CD with GitHub Actions and Azure DevOps, enforcing data-quality standards across enterprise analytics.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><div class="m-num">4+</div><div class="m-lab">years in data engineering</div></div>
+      <div class="metric"><div class="m-num">100+</div><div class="m-lab">departments served by one pipeline platform</div></div>
+      <div class="metric"><div class="m-num">60%</div><div class="m-lab">reporting latency eliminated</div></div>
+      <div class="metric"><div class="m-num">25%</div><div class="m-lab">operational cost reduction delivered</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">02 /</span><h2>Skills</h2></div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3>Languages &amp; querying</h3>
+        <div class="tags">
+          <span class="tag hot">Python</span><span class="tag hot">SQL</span><span class="tag hot">PySpark</span>
+          <span class="tag">T-SQL</span><span class="tag">R</span><span class="tag">Scala</span>
+          <span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">NoSQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>AI &amp; data engineering</h3>
+        <div class="tags">
+          <span class="tag hot">RAG pipelines</span><span class="tag hot">LangChain</span><span class="tag hot">LLM integration</span>
+          <span class="tag">OpenAI / Azure OpenAI</span><span class="tag">Pinecone</span><span class="tag">pgvector</span>
+          <span class="tag">Prompt engineering</span><span class="tag">Kafka</span><span class="tag">Spark</span>
+          <span class="tag">Airflow</span><span class="tag">DBT</span><span class="tag">Delta Lake</span><span class="tag">Apache Iceberg</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Cloud &amp; platforms</h3>
+        <div class="tags">
+          <span class="tag hot">Azure (ADF, Synapse, Fabric, Azure ML)</span>
+          <span class="tag hot">Databricks</span><span class="tag hot">Snowflake</span>
+          <span class="tag">AWS S3</span><span class="tag">Redshift</span><span class="tag">Athena</span><span class="tag">Glue</span><span class="tag">GCP</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>MLOps, DevOps &amp; BI</h3>
+        <div class="tags">
+          <span class="tag hot">CI/CD</span><span class="tag hot">Power BI (DAX)</span><span class="tag hot">Tableau</span>
+          <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">GitHub Actions</span>
+          <span class="tag">Azure DevOps</span><span class="tag">Model monitoring</span><span class="tag">Data lineage</span>
+          <span class="tag">Looker</span><span class="tag">Sigma</span><span class="tag">Alteryx</span><span class="tag">Excel modeling</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">03 /</span><h2>Selected work</h2></div>
+    <div class="proj-grid">
+      <div class="proj">
+        <div class="p-path">~/uic/rag-reporting-assistant</div>
+        <h3>RAG reporting assistant</h3>
+        <p>Natural-language querying over cross-departmental KPIs. Pinecone vector retrieval feeds GPT APIs so leadership asks questions in plain English instead of waiting on manual reports.</p>
+        <div class="p-stack">LangChain · Pinecone · GPT API · Azure Synapse</div>
+      </div>
+      <div class="proj">
+        <div class="p-path">~/uic/budget-pipeline-platform</div>
+        <h3>AI-ready pipeline platform</h3>
+        <p>Ingestion and transformation layer serving 100+ university departments, powering LLM-driven budget planning dashboards with 60% lower reporting latency.</p>
+        <div class="p-stack">Python · Azure Synapse · DBT · Airflow</div>
+      </div>
+      <div class="proj">
+        <div class="p-path">~/capgemini/workforce-forecasting</div>
+        <h3>Workforce forecasting engine</h3>
+        <p>Probabilistic simulation models forecasting headcount needs and optimizing vendor allocation across enterprise business units — a 25% reduction in operational costs.</p>
+        <div class="p-stack">Python · Spark · Snowflake · Databricks</div>
+      </div>
+      <div class="proj">
+        <div class="p-path">~/capgemini/attrition-analytics</div>
+        <h3>Attrition &amp; productivity analytics</h3>
+        <p>Statistical models over 10,000+ employee records that surfaced significant attrition and productivity trends, directly informing retention strategy.</p>
+        <div class="p-stack">Python · SQL · Excel modeling</div>
+      </div>
+    </div>
+    <p class="gh-note">More on <a href="https://github.com/susithr" target="_blank" rel="noopener">github.com/susithr</a> →</p>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">04 /</span><h2>Education &amp; certifications</h2></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3>M.S. Management Information Systems</h3>
+        <div class="sub">University of Illinois at Chicago · 2024 – 2026</div>
+        <p>Coursework: Big Data Systems, Database Management, Information Systems, Business Intelligence.</p>
+      </div>
+      <div class="edu-card">
+        <h3>Certifications &amp; awards</h3>
+        <div class="sub">Microsoft · Capgemini</div>
+        <div class="cert-line">Azure Data Fundamentals (DP-900)</div>
+        <div class="cert-line">Azure Fundamentals (AZ-900)</div>
+        <div class="cert-line">Best Performer Award — Capgemini, 2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact" style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-tag">05 /</span><h2>Let's build the next pipeline.</h2></div>
+    <p>I'm graduating in May 2026 and looking for data engineering and AI engineering roles. If your team needs someone who ships pipelines, RAG systems, and dashboards that leadership actually uses — let's talk.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:susithrarajasekar6@gmail.com">susithrarajasekar6@gmail.com</a>
+      <a class="btn btn-ghost" href="tel:+13129730840">+1 (312) 973-0840</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/susithra-rajasekar" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/susithr" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+    <span>© 2026 Susithra Rajasekar</span>
+    <span>built with plain HTML + CSS · no framework required</span>
+  </div>
+</footer>
+
+</body>
+</html>
